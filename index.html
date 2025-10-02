@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>ملاحظاتي</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      margin: 0;
+    }
+
+    textarea {
+      width: 90%;
+      height: 70vh;
+      padding: 15px;
+      font-size: 18px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      resize: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      direction: rtl;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <textarea id="note" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+  <button onclick="saveNote()">💾 حفظ</button>
+  <div class="status" id="status"></div>
+
+  <script>
+    const noteArea = document.getElementById('note');
+    const status = document.getElementById('status');
+
+    // تحميل الملاحظة المحفوظة عند فتح الصفحة
+    window.onload = () => {
+      const savedNote = localStorage.getItem('myNote');
+      if (savedNote) {
+        noteArea.value = savedNote;
+      }
+    };
+
+    // دالة الحفظ
+    function saveNote() {
+      localStorage.setItem('myNote', noteArea.value);
+      status.textContent = "✅ تم الحفظ بنجاح";
+      setTimeout(() => status.textContent = "", 2000);
+    }
+  </script>
+
+</body>
+</html>
